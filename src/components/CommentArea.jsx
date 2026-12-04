@@ -1,15 +1,18 @@
 import { Component } from 'react'
-import { getComments } from '../services/comments'
+import { deleteComment, getComments } from '../services/comments'
+import RatingSummary from './RatingSummary'
 import CommentList from './CommentList'
+import AddComment from './AddComment'
 import Loader from './Loader'
 import ErrorAlert from './ErrorAlert'
 
-// Recensioni di un film: le carica e le passa alla lista
+// Recensioni di un film: le carica, le aggiunge e le elimina
 class CommentArea extends Component {
   state = {
     comments: [],
     isLoading: true,
     error: null,
+    deleteError: null, // errore dell'eliminazione: la lista resta visibile
   }
 
   componentDidMount() {
@@ -26,14 +29,33 @@ class CommentArea extends Component {
     }
   }
 
+  handleDelete = async (commentId) => {
+    this.setState({ deleteError: null })
+    try {
+      await deleteComment(commentId)
+      this.loadComments() // lista aggiornata
+    } catch (error) {
+      this.setState({ deleteError: error.message })
+    }
+  }
+
   render() {
-    const { comments, isLoading, error } = this.state
+    const { comments, isLoading, error, deleteError } = this.state
     return (
       <div>
         <h3 className="fs-6 text-uppercase text-secondary mb-3">Recensioni</h3>
+        {deleteError && <ErrorAlert message={deleteError} />}
         {isLoading && <Loader text="Carico le recensioni..." />}
         {!isLoading && error && <ErrorAlert message={error} onRetry={this.loadComments} />}
-        {!isLoading && !error && <CommentList comments={comments} />}
+        {!isLoading && !error && (
+          <>
+            <RatingSummary comments={comments} />
+            <CommentList comments={comments} onDelete={this.handleDelete} />
+          </>
+        )}
+
+        <hr />
+        <AddComment elementId={this.props.elementId} onCommentAdded={this.loadComments} />
       </div>
     )
   }

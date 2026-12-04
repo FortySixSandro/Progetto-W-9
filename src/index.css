@@ -152,6 +152,36 @@ main {
   outline: none;
 }
 
+/* ---------- RECENSIONI ---------- */
+.rating-summary .progress {
+  height: 8px;
+}
+
+.rating-label {
+  width: 32px;
+}
+
+.rating-count {
+  width: 20px;
+  text-align: right;
+}
+
+/* testi lunghi: vanno a capo invece di uscire dal riquadro */
+.review-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* stelle cliccabili del form */
+.star-btn {
+  background: none;
+  border: 0;
+  padding: 0 2px;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: #ffc107;
+}
+
 /* ---------- FOOTER ---------- */
 .netflix-footer {
   padding-top: 30px;
