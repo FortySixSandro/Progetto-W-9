@@ -1,5 +1,6 @@
 import { Component } from 'react'
 import MyNavbar from './components/MyNavbar'
+import MyFooter from './components/MyFooter'
 
 // Componente principale della pagina
 class App extends Component {
@@ -33,6 +34,8 @@ class App extends Component {
         />
 
         <main className="page-padding flex-grow-1"></main>
+
+        <MyFooter />
       </div>
     )
   }

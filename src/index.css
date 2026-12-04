@@ -69,3 +69,41 @@ body {
 .navbar-icons {
   font-size: 1.15rem;
 }
+
+/* ---------- FOOTER ---------- */
+.netflix-footer {
+  padding-top: 30px;
+  padding-bottom: 30px;
+  color: var(--nf-muted);
+  font-size: 0.8rem;
+}
+
+.footer-social {
+  font-size: 1.3rem;
+  color: #999;
+}
+
+/* link finti: nessun effetto hover */
+.footer-links p {
+  margin-bottom: 12px;
+}
+
+/* pulsante finto, ma con hover */
+.service-code-btn {
+  background: transparent;
+  border: 1px solid var(--nf-muted);
+  color: var(--nf-muted);
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.service-code-btn:hover {
+  color: #fff;
+  border-color: #fff;
+}
+
+.footer-copy {
+  font-size: 0.7rem;
+  margin: 0;
+}
