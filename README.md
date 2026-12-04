@@ -6,7 +6,7 @@ Progetto settimanale del Master Full Stack AI Developer di Epicode (settimana 9)
 ## ✨ Cosa fa
 
 - In home mostra una galleria per saga (Harry Potter, Il Signore degli Anelli, Star Wars), e ogni galleria carica i suoi film da sola.
-- La barra di ricerca cerca per titolo tra film e serie TV. Si conferma con Invio; cancellando il testo si torna alle gallerie.
+- La barra di ricerca cerca per titolo tra film e serie TV in tempo reale, mentre si scrive; cancellando il testo si torna alle gallerie.
 - Cliccando una locandina si apre una finestra con le recensioni del film:
   - in alto la media dei voti, il numero di recensioni e una barra per ogni voto da 5 a 1 stella;
   - sotto l'elenco delle recensioni;
@@ -105,7 +105,7 @@ Gli altri ricevono solo props e disegnano, quindi sono funzioni.
 ```js
 state = {
   searchInput: '',     // testo scritto nella barra di ricerca
-  searchQuery: '',     // ricerca confermata con Invio ('' = home)
+  searchQuery: '',     // ricerca in corso ('' = home)
   selectedMovie: null, // film cliccato (null = finestra chiusa)
 }
 ```
@@ -126,17 +126,25 @@ Mentre carica mostra `<Loader />`, se qualcosa va storto `<ErrorAlert />`, altri
 
 ### 🌐 Fetch a OMDb
 
-`searchMovies(query, type)` costruisce l'URL con `URLSearchParams` e gestisce tre casi:
+`searchMovies(query, type)` costruisce l'URL con `URLSearchParams` e gestisce quattro casi:
 
 1. il server risponde con un errore HTTP (per esempio 401): lancia un `Error` con il messaggio di OMDb;
 2. OMDb risponde `Movie not found!`: restituisce un array vuoto, perché nessun risultato non è un errore;
-3. negli altri casi restituisce `data.Search`, l'array dei film.
+3. OMDb risponde `Too many results.` (ricerca troppo generica): lancia un `Error` che invita a scrivere qualche lettera in più;
+4. negli altri casi restituisce `data.Search`, l'array dei film.
 
 Le gallerie della home passano `type=movie`, la ricerca dalla navbar no, così trova anche le serie TV.
 
 ### 🔍 Ricerca
 
-L'input della navbar è controllato: il suo valore è `searchInput` di App. Premendo Invio il form chiama `preventDefault()` per evitare il ricaricamento e App copia `searchInput` in `searchQuery`.
+L'input della navbar è controllato: il suo valore è `searchInput` di App. La ricerca è in tempo reale:
+
+- a ogni lettera App fa ripartire un timer (`setTimeout` di 400 ms, `SEARCH_DELAY` in `config.js`);
+- quando si smette di scrivere per quel tempo, il testo diventa `searchQuery` e la galleria dei risultati fa la fetch;
+- così non parte una richiesta a OMDb per ogni lettera, ma solo quando si fa una pausa;
+- la ricerca parte da 3 lettere in su (`MIN_SEARCH_LENGTH`), perché con meno OMDb risponde "troppi risultati";
+- premendo Invio si cerca subito, senza aspettare il timer (il form chiama `preventDefault()` per evitare il ricaricamento).
+
 Cancellando tutto il testo tornano subito le gallerie. Il click sul logo NETFLIX svuota la ricerca e riporta alla home.
 
 ### ⭐ Recensioni

@@ -41,7 +41,7 @@ const MyNavbar = ({ searchValue, onSearchChange, onSearchSubmit, onLogoClick }) 
               type="search"
               size="sm"
               className="navbar-search"
-              placeholder="Cerca e premi Invio"
+              placeholder="Cerca un titolo"
               aria-label="Cerca un titolo"
               value={searchValue}
               onChange={(e) => onSearchChange(e.target.value)}

@@ -15,3 +15,7 @@ export const SAGAS = [
 
 // Locandine per ogni galleria
 export const MOVIES_PER_GALLERY = 6
+
+// Ricerca in tempo reale: lettere minime e pausa (in millisecondi) prima di cercare
+export const MIN_SEARCH_LENGTH = 3
+export const SEARCH_DELAY = 400

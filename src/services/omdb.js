@@ -15,6 +15,9 @@ export const searchMovies = async (query, type) => {
   // OMDb a volte segnala l'errore dentro la risposta
   if (data.Response === 'False') {
     if (data.Error === 'Movie not found!') return [] // nessun risultato
+    if (data.Error === 'Too many results.') {
+      throw new Error('Troppi risultati: scrivi qualche lettera in più')
+    }
     throw new Error(data.Error)
   }
   return data.Search
