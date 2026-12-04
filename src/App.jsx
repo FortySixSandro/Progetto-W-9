@@ -1,5 +1,7 @@
 import { Component } from 'react'
+import { Container } from 'react-bootstrap'
 import MyNavbar from './components/MyNavbar'
+import PageToolbar from './components/PageToolbar'
 import MyFooter from './components/MyFooter'
 
 // Componente principale della pagina
@@ -33,7 +35,11 @@ class App extends Component {
           onLogoClick={this.goHome}
         />
 
-        <main className="page-padding flex-grow-1"></main>
+        <main className="page-padding flex-grow-1">
+          <Container fluid className="px-0">
+            <PageToolbar />
+          </Container>
+        </main>
 
         <MyFooter />
       </div>
