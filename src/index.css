@@ -70,6 +70,29 @@ body {
   font-size: 1.15rem;
 }
 
+/* ---------- TOOLBAR ---------- */
+.page-title {
+  font-size: 1.6rem;
+  font-weight: 400;
+}
+
+/* menu Genres nero con bordo bianco, sempre uguale */
+.genres-toggle,
+.genres-toggle:hover,
+.genres-toggle:focus,
+.genres-toggle:active,
+.genres-toggle.show {
+  background-color: #000 !important;
+  border: 1px solid #fff !important;
+  border-radius: 0;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+.toolbar-icons {
+  font-size: 1.25rem;
+}
+
 /* ---------- FOOTER ---------- */
 .netflix-footer {
   padding-top: 30px;
