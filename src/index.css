@@ -143,6 +143,15 @@ main {
   text-align: center;
 }
 
+/* hover: la locandina si ingrandisce */
+.movie-card:hover,
+.movie-card:focus-visible {
+  transform: scale(1.08);
+  z-index: 2;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+  outline: none;
+}
+
 /* ---------- FOOTER ---------- */
 .netflix-footer {
   padding-top: 30px;
@@ -179,4 +188,41 @@ main {
 .footer-copy {
   font-size: 0.7rem;
   margin: 0;
+}
+
+/* ---------- TABLET (da 768px) ---------- */
+@media (min-width: 768px) {
+  :root {
+    --page-padding: 24px;
+  }
+
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .gallery-title {
+    font-size: 1.4rem;
+  }
+}
+
+/* ---------- DESKTOP PICCOLO (da 992px) ---------- */
+@media (min-width: 992px) {
+  .netflix-navbar {
+    box-shadow: none;
+  }
+
+  .navbar-search {
+    width: 180px;
+  }
+}
+
+/* ---------- DESKTOP (da 1200px) ---------- */
+@media (min-width: 1200px) {
+  .navbar-search {
+    width: 220px;
+  }
+
+  .gallery {
+    margin-bottom: 36px;
+  }
 }

@@ -10,23 +10,29 @@ import MyFooter from './components/MyFooter'
 class App extends Component {
   state = {
     searchInput: '', // testo scritto nella barra di ricerca
+    searchQuery: '', // ricerca confermata con Invio (vuota = home)
   }
 
   handleSearchChange = (value) => {
-    this.setState({ searchInput: value })
+    // barra svuotata: tornano subito le gallerie
+    if (value.trim() === '') {
+      this.setState({ searchInput: value, searchQuery: '' })
+    } else {
+      this.setState({ searchInput: value })
+    }
   }
 
   handleSearchSubmit = () => {
-    // la ricerca vera arriva più avanti
+    this.setState({ searchQuery: this.state.searchInput.trim() })
   }
 
-  // click sul logo: svuota la barra di ricerca
+  // click sul logo: torna alla home
   goHome = () => {
-    this.setState({ searchInput: '' })
+    this.setState({ searchInput: '', searchQuery: '' })
   }
 
   render() {
-    const { searchInput } = this.state
+    const { searchInput, searchQuery } = this.state
 
     return (
       <div className="app">
@@ -39,16 +45,23 @@ class App extends Component {
 
         <main className="page-padding flex-grow-1">
           <Container fluid className="px-0">
-            <PageToolbar />
-            {SAGAS.map((saga) => (
-              <Gallery
-                key={saga.query}
-                title={saga.title}
-                query={saga.query}
-                type="movie"
-                limit={MOVIES_PER_GALLERY}
-              />
-            ))}
+            {searchQuery ? (
+              // con una ricerca: una sola galleria con i risultati
+              <Gallery title={`Risultati per "${searchQuery}"`} query={searchQuery} />
+            ) : (
+              <>
+                <PageToolbar />
+                {SAGAS.map((saga) => (
+                  <Gallery
+                    key={saga.query}
+                    title={saga.title}
+                    query={saga.query}
+                    type="movie"
+                    limit={MOVIES_PER_GALLERY}
+                  />
+                ))}
+              </>
+            )}
           </Container>
         </main>
 

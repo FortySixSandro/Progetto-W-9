@@ -13,16 +13,27 @@ class Gallery extends Component {
     error: null,
   }
 
+  // numero dell'ultima richiesta partita
+  lastRequest = 0
+
   componentDidMount() {
     this.loadMovies()
   }
 
+  componentDidUpdate(prevProps) {
+    // nuova ricerca: ricarica i film
+    if (prevProps.query !== this.props.query) this.loadMovies()
+  }
+
   loadMovies = async () => {
+    const requestId = ++this.lastRequest
     this.setState({ isLoading: true, error: null })
     try {
       const movies = await searchMovies(this.props.query, this.props.type)
+      if (requestId !== this.lastRequest) return // risposta vecchia, ignorata
       this.setState({ movies, isLoading: false })
     } catch (error) {
+      if (requestId !== this.lastRequest) return
       this.setState({ error: error.message, isLoading: false })
     }
   }
