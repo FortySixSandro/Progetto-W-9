@@ -39,7 +39,7 @@ class Gallery extends Component {
   }
 
   render() {
-    const { title, limit } = this.props
+    const { title, limit, onSelectMovie } = this.props
     const { movies, isLoading, error } = this.state
     const visibleMovies = limit ? movies.slice(0, limit) : movies
 
@@ -60,7 +60,7 @@ class Gallery extends Component {
           <Row className="g-2">
             {visibleMovies.map((movie) => (
               <Col xs={6} md={3} lg={2} key={movie.imdbID}>
-                <MovieCard movie={movie} />
+                <MovieCard movie={movie} onSelect={onSelectMovie} />
               </Col>
             ))}
           </Row>

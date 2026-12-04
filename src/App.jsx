@@ -4,6 +4,7 @@ import { MOVIES_PER_GALLERY, SAGAS } from './config'
 import MyNavbar from './components/MyNavbar'
 import PageToolbar from './components/PageToolbar'
 import Gallery from './components/Gallery'
+import ReviewsModal from './components/ReviewsModal'
 import MyFooter from './components/MyFooter'
 
 // Componente principale della pagina
@@ -11,6 +12,7 @@ class App extends Component {
   state = {
     searchInput: '', // testo scritto nella barra di ricerca
     searchQuery: '', // ricerca confermata con Invio (vuota = home)
+    selectedMovie: null, // film cliccato (null = finestra chiusa)
   }
 
   handleSearchChange = (value) => {
@@ -31,8 +33,11 @@ class App extends Component {
     this.setState({ searchInput: '', searchQuery: '' })
   }
 
+  openReviews = (movie) => this.setState({ selectedMovie: movie })
+  closeReviews = () => this.setState({ selectedMovie: null })
+
   render() {
-    const { searchInput, searchQuery } = this.state
+    const { searchInput, searchQuery, selectedMovie } = this.state
 
     return (
       <div className="app">
@@ -47,7 +52,11 @@ class App extends Component {
           <Container fluid className="px-0">
             {searchQuery ? (
               // con una ricerca: una sola galleria con i risultati
-              <Gallery title={`Risultati per "${searchQuery}"`} query={searchQuery} />
+              <Gallery
+                title={`Risultati per "${searchQuery}"`}
+                query={searchQuery}
+                onSelectMovie={this.openReviews}
+              />
             ) : (
               <>
                 <PageToolbar />
@@ -58,6 +67,7 @@ class App extends Component {
                     query={saga.query}
                     type="movie"
                     limit={MOVIES_PER_GALLERY}
+                    onSelectMovie={this.openReviews}
                   />
                 ))}
               </>
@@ -66,6 +76,8 @@ class App extends Component {
         </main>
 
         <MyFooter />
+
+        <ReviewsModal movie={selectedMovie} onHide={this.closeReviews} />
       </div>
     )
   }

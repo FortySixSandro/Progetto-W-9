@@ -2,6 +2,10 @@
 export const OMDB_URL = 'https://www.omdbapi.com/'
 export const OMDB_KEY = import.meta.env.VITE_OMDB_KEY || 'f729fb93'
 
+// Indirizzo e token delle recensioni (Strive School)
+export const COMMENTS_URL = 'https://striveschool-api.herokuapp.com/api/comments/'
+export const STRIVE_TOKEN = import.meta.env.VITE_STRIVE_TOKEN || ''
+
 // Saghe mostrate in home
 export const SAGAS = [
   { title: 'Harry Potter', query: 'harry potter' },
