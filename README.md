@@ -1,21 +1,21 @@
-# Netflix in React
+# 🎬 Netflix in React
 
 Progetto settimanale del Master Full Stack AI Developer di Epicode (settimana 9).
 È un clone della pagina "TV Shows" di Netflix: le locandine arrivano da [OMDb](https://www.omdbapi.com/), le recensioni dall'API Strive School usata negli esercizi.
 
-## Cosa fa
+## ✨ Cosa fa
 
 - In home mostra una galleria per saga (Harry Potter, Il Signore degli Anelli, Star Wars), e ogni galleria carica i suoi film da sola.
 - La barra di ricerca cerca per titolo tra film e serie TV. Si conferma con Invio; cancellando il testo si torna alle gallerie.
 - Cliccando una locandina si apre una finestra con le recensioni del film:
   - in alto la media dei voti, il numero di recensioni e una barra per ogni voto da 5 a 1 stella;
-  - sotto l'elenco delle recensioni (i testi lunghi vanno a capo senza uscire dal riquadro);
-  - in fondo il form per scriverne una, con il voto scelto cliccando sulle stelle;
+  - sotto l'elenco delle recensioni;
+  - in fondo, il form per scriverne una con il voto scelto cliccando sulle stelle;
   - il cestino elimina le proprie recensioni.
 - Gallerie e recensioni mostrano uno spinner mentre caricano e un messaggio d'errore con il pulsante "Riprova".
 - Il layout è mobile first: 2 locandine per riga su smartphone, 4 su tablet, 6 da desktop.
 
-## Tecnologie
+## 🛠️ Tecnologie
 
 | Cosa | Versione |
 |---|---|
@@ -25,7 +25,7 @@ Progetto settimanale del Master Full Stack AI Developer di Epicode (settimana 9)
 | React Icons | 5 |
 | oxlint (linter) | 1 |
 
-## Avvio
+## 🚀 Avvio
 
 Serve Node.js installato. Dalla cartella del progetto:
 
@@ -44,7 +44,7 @@ Gli altri script:
 | `npm run preview` | avvia in locale la build appena creata |
 | `npm run lint` | controlla il codice con oxlint |
 
-## Configurazione
+## 🔑 Configurazione
 
 Le chiavi stanno nel file `.env.local` nella cartella principale. Il file non va caricato su GitHub (è nel `.gitignore`), quindi va creato a mano su ogni computer:
 
@@ -62,7 +62,7 @@ Vite legge solo le variabili che iniziano con `VITE_`, e solo all'avvio: dopo av
 
 Se la chiave OMDb non è valida, il server risponde `Invalid API key!` (errore 401) e la pagina lo mostra nel riquadro rosso con "Riprova".
 
-## Struttura
+## 📁 Struttura
 
 ```
 src/
@@ -91,14 +91,14 @@ src/
 
 Per cambiare le saghe in home basta modificare l'array `SAGAS` in `src/config.js`.
 
-## Come funziona
+## ⚙️ Come funziona
 
-### Componenti a classe e a funzione
+### 🧩 Componenti a classe e a funzione
 
 I componenti che hanno uno stato (fanno fetch o ricordano qualcosa) sono classi: `App`, `Gallery`, `CommentArea` e `AddComment`. Usano `state`, `setState` e `componentDidMount`.
 Gli altri ricevono solo props e disegnano, quindi sono funzioni.
 
-### App
+### 🧠 App
 
 `App` tiene lo stato condiviso tra navbar, gallerie e finestra delle recensioni:
 
@@ -113,7 +113,7 @@ state = {
 Con `searchQuery` vuota mostra la toolbar e una `Gallery` per ogni saga; con una ricerca attiva mostra una sola `Gallery` con i risultati.
 Passa ai figli le funzioni `onSearchChange`, `onSearchSubmit`, `onLogoClick` e `onSelectMovie`: i figli le chiamano e App aggiorna lo stato (lifting state up).
 
-### Gallerie
+### 🖼️ Gallerie
 
 Ogni `Gallery` riceve una `query` e in `componentDidMount` chiama `loadMovies()`. Lo stato è quello classico delle fetch:
 
@@ -124,7 +124,7 @@ state = { movies: [], isLoading: true, error: null }
 Mentre carica mostra `<Loader />`, se qualcosa va storto `<ErrorAlert />`, altrimenti la griglia di `MovieCard`.
 `componentDidUpdate` rifà la fetch quando cambia la `query`, così la stessa galleria serve per ricerche diverse. Il contatore `lastRequest` scarta le risposte arrivate in ritardo: cercando "matrix" e subito dopo "alien", i risultati di "matrix" vengono ignorati.
 
-### Fetch a OMDb
+### 🌐 Fetch a OMDb
 
 `searchMovies(query, type)` costruisce l'URL con `URLSearchParams` e gestisce tre casi:
 
@@ -134,12 +134,12 @@ Mentre carica mostra `<Loader />`, se qualcosa va storto `<ErrorAlert />`, altri
 
 Le gallerie della home passano `type=movie`, la ricerca dalla navbar no, così trova anche le serie TV.
 
-### Ricerca
+### 🔍 Ricerca
 
 L'input della navbar è controllato: il suo valore è `searchInput` di App. Premendo Invio il form chiama `preventDefault()` per evitare il ricaricamento e App copia `searchInput` in `searchQuery`.
 Cancellando tutto il testo tornano subito le gallerie. Il click sul logo NETFLIX svuota la ricerca e riporta alla home.
 
-### Recensioni
+### ⭐ Recensioni
 
 1. Il click su una locandina salva il film in `selectedMovie` e la finestra si apre.
 2. Nella finestra c'è `<CommentArea key={movie.imdbID} elementId={movie.imdbID} />`. Il `key` fa ricreare `CommentArea` quando cambia film, così rifà la fetch.
@@ -150,7 +150,7 @@ Cancellando tutto il testo tornano subito le gallerie. Il click sul logo NETFLIX
 
 Il token viaggia nell'header `Authorization: Bearer <token>` (vedi `services/comments.js`).
 
-## Responsive
+## 📱 Responsive
 
 Le locandine usano la griglia di Bootstrap, già mobile first:
 
@@ -168,7 +168,7 @@ Sotto i 992px link e ricerca della navbar finiscono nel menu hamburger (`expand=
 Nel footer i link stanno su 2 colonne da mobile e su 4 da 768px, e su schermi grandi il blocco si stringe verso il centro.
 In `index.css` le regole base sono per il telefono; le media query con `min-width` aggiungono le modifiche a 768, 992 e 1200px.
 
-## Elementi solo grafici
+## 🎨 Elementi solo grafici
 
 Come richiesto dalla consegna, alcune parti imitano Netflix senza funzionare davvero:
 
