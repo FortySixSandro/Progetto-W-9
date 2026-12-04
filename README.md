@@ -5,7 +5,7 @@ Progetto settimanale del Master Full Stack AI Developer di Epicode (settimana 9)
 
 ## ✨ Cosa fa
 
-- In home mostra una galleria per saga (Harry Potter, Il Signore degli Anelli, Star Wars), e ogni galleria carica i suoi film da sola.
+- In home mostra una galleria per saga (Il Signore degli Anelli, Harry Potter, Star Wars), e ogni galleria carica i suoi film da sola.
 - La barra di ricerca cerca per titolo tra film e serie TV in tempo reale, mentre si scrive; cancellando il testo si torna alle gallerie.
 - Cliccando una locandina si apre una finestra con le recensioni del film:
   - in alto la media dei voti, il numero di recensioni e una barra per ogni voto da 5 a 1 stella;
@@ -142,7 +142,8 @@ L'input della navbar è controllato: il suo valore è `searchInput` di App. La r
 - a ogni lettera App fa ripartire un timer (`setTimeout` di 400 ms, `SEARCH_DELAY` in `config.js`);
 - quando si smette di scrivere per quel tempo, il testo diventa `searchQuery` e la galleria dei risultati fa la fetch;
 - così non parte una richiesta a OMDb per ogni lettera, ma solo quando si fa una pausa;
-- la ricerca parte da 3 lettere in su (`MIN_SEARCH_LENGTH`), perché con meno OMDb risponde "troppi risultati";
+- alla ricerca viene aggiunto un `*` finale: OMDb di base cerca solo parole intere, con l'asterisco trova anche quelle non finite ("bat" trova già Batman);
+- la ricerca parte da 3 lettere in su (`MIN_SEARCH_LENGTH`), perché con meno OMDb risponde "troppi risultati"; con 1 o 2 lettere la pagina mostra subito l'invito a continuare a scrivere;
 - premendo Invio si cerca subito, senza aspettare il timer (il form chiama `preventDefault()` per evitare il ricaricamento).
 
 Cancellando tutto il testo tornano subito le gallerie. Il click sul logo NETFLIX svuota la ricerca e riporta alla home.

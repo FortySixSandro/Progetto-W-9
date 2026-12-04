@@ -39,7 +39,8 @@ class App extends Component {
   // Invio: cerca subito, senza aspettare
   handleSearchSubmit = () => {
     clearTimeout(this.searchTimer)
-    this.setState({ searchQuery: this.state.searchInput.trim() })
+    const text = this.state.searchInput.trim()
+    if (text.length >= MIN_SEARCH_LENGTH) this.setState({ searchQuery: text })
   }
 
   // click sul logo: torna alla home
@@ -53,6 +54,9 @@ class App extends Component {
 
   render() {
     const { searchInput, searchQuery, selectedMovie } = this.state
+    // 1 o 2 lettere: OMDb non riesce ancora a cercare
+    const typedLetters = searchInput.trim().length
+    const tooShort = typedLetters > 0 && typedLetters < MIN_SEARCH_LENGTH
 
     return (
       <div className="app">
@@ -65,11 +69,19 @@ class App extends Component {
 
         <main className="page-padding flex-grow-1">
           <Container fluid className="px-0">
-            {searchQuery ? (
+            {tooShort ? (
+              <section className="gallery">
+                <h2 className="gallery-title">Risultati per "{searchInput.trim()}"</h2>
+                <p className="text-secondary">
+                  Continua a scrivere: servono almeno {MIN_SEARCH_LENGTH} lettere per cercare.
+                </p>
+              </section>
+            ) : searchQuery ? (
               // con una ricerca: una sola galleria con i risultati
               <Gallery
                 title={`Risultati per "${searchQuery}"`}
-                query={searchQuery}
+                // con * OMDb trova anche le parole non finite ("bat" -> Batman)
+                query={`${searchQuery}*`}
                 onSelectMovie={this.openReviews}
               />
             ) : (

@@ -8,8 +8,8 @@ export const STRIVE_TOKEN = import.meta.env.VITE_STRIVE_TOKEN || ''
 
 // Saghe mostrate in home
 export const SAGAS = [
-  { title: 'Harry Potter', query: 'harry potter' },
   { title: 'Il Signore degli Anelli', query: 'lord of the rings' },
+  { title: 'Harry Potter', query: 'harry potter' },
   { title: 'Star Wars', query: 'star wars' },
 ]
 
