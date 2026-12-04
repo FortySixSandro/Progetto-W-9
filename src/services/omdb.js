@@ -1,0 +1,21 @@
+import { OMDB_URL, OMDB_KEY } from '../config'
+
+// Cerca titoli su OMDb e restituisce sempre una lista
+export const searchMovies = async (query, type) => {
+  const params = new URLSearchParams({ apikey: OMDB_KEY, s: query })
+  if (type) params.append('type', type)
+
+  const response = await fetch(`${OMDB_URL}?${params}`)
+  // se la risposta non è leggibile, data resta vuoto
+  const data = await response.json().catch(() => ({}))
+
+  if (!response.ok) {
+    throw new Error(data.Error || `Errore del server OMDb (${response.status})`)
+  }
+  // OMDb a volte segnala l'errore dentro la risposta
+  if (data.Response === 'False') {
+    if (data.Error === 'Movie not found!') return [] // nessun risultato
+    throw new Error(data.Error)
+  }
+  return data.Search
+}
