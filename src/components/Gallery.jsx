@@ -2,11 +2,15 @@ import { Component } from 'react'
 import { Col, Row } from 'react-bootstrap'
 import { searchMovies } from '../services/omdb'
 import MovieCard from './MovieCard'
+import Loader from './Loader'
+import ErrorAlert from './ErrorAlert'
 
 // Riga di locandine: carica i film appena compare
 class Gallery extends Component {
   state = {
     movies: [],
+    isLoading: true,
+    error: null,
   }
 
   componentDidMount() {
@@ -14,30 +18,42 @@ class Gallery extends Component {
   }
 
   loadMovies = async () => {
+    this.setState({ isLoading: true, error: null })
     try {
       const movies = await searchMovies(this.props.query, this.props.type)
-      this.setState({ movies })
+      this.setState({ movies, isLoading: false })
     } catch (error) {
-      console.error(error)
+      this.setState({ error: error.message, isLoading: false })
     }
   }
 
   render() {
     const { title, limit } = this.props
-    const { movies } = this.state
+    const { movies, isLoading, error } = this.state
     const visibleMovies = limit ? movies.slice(0, limit) : movies
 
     return (
       <section className="gallery">
         <h2 className="gallery-title">{title}</h2>
-        {/* 2 per riga su telefono, 4 su tablet, 6 su desktop */}
-        <Row className="g-2">
-          {visibleMovies.map((movie) => (
-            <Col xs={6} md={3} lg={2} key={movie.imdbID}>
-              <MovieCard movie={movie} />
-            </Col>
-          ))}
-        </Row>
+
+        {isLoading && <Loader />}
+
+        {!isLoading && error && <ErrorAlert message={error} onRetry={this.loadMovies} />}
+
+        {!isLoading && !error && visibleMovies.length === 0 && (
+          <p className="text-secondary">Nessun titolo trovato.</p>
+        )}
+
+        {!isLoading && !error && visibleMovies.length > 0 && (
+          // 2 per riga su telefono, 4 su tablet, 6 su desktop
+          <Row className="g-2">
+            {visibleMovies.map((movie) => (
+              <Col xs={6} md={3} lg={2} key={movie.imdbID}>
+                <MovieCard movie={movie} />
+              </Col>
+            ))}
+          </Row>
+        )}
       </section>
     )
   }
