@@ -1,7 +1,6 @@
 import { Component } from 'react'
-import { Col, Row } from 'react-bootstrap'
 import { searchMovies } from '../services/omdb'
-import MovieCard from './MovieCard'
+import MovieGrid from './MovieGrid'
 import Loader from './Loader'
 import ErrorAlert from './ErrorAlert'
 
@@ -39,7 +38,7 @@ class Gallery extends Component {
   }
 
   render() {
-    const { title, limit, onSelectMovie } = this.props
+    const { title, limit, onSelectMovie, favoriteIds, onToggleFavorite } = this.props
     const { movies, isLoading, error } = this.state
     const visibleMovies = limit ? movies.slice(0, limit) : movies
 
@@ -56,14 +55,12 @@ class Gallery extends Component {
         )}
 
         {!isLoading && !error && visibleMovies.length > 0 && (
-          // 2 per riga su telefono, 4 su tablet, 6 su desktop
-          <Row className="g-2">
-            {visibleMovies.map((movie) => (
-              <Col xs={6} md={3} lg={2} key={movie.imdbID}>
-                <MovieCard movie={movie} onSelect={onSelectMovie} />
-              </Col>
-            ))}
-          </Row>
+          <MovieGrid
+            movies={visibleMovies}
+            onSelectMovie={onSelectMovie}
+            favoriteIds={favoriteIds}
+            onToggleFavorite={onToggleFavorite}
+          />
         )}
       </section>
     )

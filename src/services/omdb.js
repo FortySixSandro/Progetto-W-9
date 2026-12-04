@@ -22,3 +22,16 @@ export const searchMovies = async (query, type) => {
   }
   return data.Search
 }
+
+// Tutte le informazioni di un film, cercato con il suo codice IMDb
+export const getMovieDetails = async (imdbID) => {
+  const params = new URLSearchParams({ apikey: OMDB_KEY, i: imdbID, plot: 'short' })
+
+  const response = await fetch(`${OMDB_URL}?${params}`)
+  const data = await response.json().catch(() => ({}))
+
+  if (!response.ok || data.Response === 'False') {
+    throw new Error(data.Error || `Errore del server OMDb (${response.status})`)
+  }
+  return data
+}

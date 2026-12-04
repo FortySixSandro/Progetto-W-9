@@ -120,7 +120,6 @@ main {
   background-color: #333;
   overflow: hidden;
   cursor: pointer;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .movie-card img {
@@ -143,13 +142,84 @@ main {
   text-align: center;
 }
 
+/* contenitore di locandina e cuoricino: si ingrandiscono insieme */
+.movie-card-wrap {
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
 /* hover: la locandina si ingrandisce */
-.movie-card:hover,
-.movie-card:focus-visible {
+.movie-card-wrap:hover,
+.movie-card-wrap:focus-within {
   transform: scale(1.08);
   z-index: 2;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+}
+
+.movie-card:focus-visible {
   outline: none;
+}
+
+/* cuoricino dei preferiti, in alto a destra */
+.favorite-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 1rem;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.15);
+}
+
+/* film nei preferiti: cuore rosso */
+.favorite-btn.is-favorite {
+  color: var(--nf-red);
+}
+
+/* ---------- DETTAGLI DEL FILM ---------- */
+.details-poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+/* senza locandina: riquadro grigio con il titolo */
+.details-poster-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background-color: #333;
+  color: #ccc;
+  text-align: center;
+}
+
+/* piccole etichette: anno, durata... */
+.details-tag {
+  border: 1px solid #555;
+  border-radius: 3px;
+  padding: 1px 6px;
+}
+
+/* video del trailer */
+.trailer-frame {
+  border: 0;
+  border-radius: 4px;
 }
 
 /* ---------- RECENSIONI ---------- */

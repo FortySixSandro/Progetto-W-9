@@ -6,6 +6,10 @@ export const OMDB_KEY = import.meta.env.VITE_OMDB_KEY || 'f729fb93'
 export const COMMENTS_URL = 'https://striveschool-api.herokuapp.com/api/comments/'
 export const STRIVE_TOKEN = import.meta.env.VITE_STRIVE_TOKEN || ''
 
+// Ricerca dei trailer su YouTube (YouTube Data API)
+export const YOUTUBE_URL = 'https://www.googleapis.com/youtube/v3/search'
+export const YOUTUBE_KEY = import.meta.env.VITE_YOUTUBE_KEY || ''
+
 // Saghe mostrate in home
 export const SAGAS = [
   { title: 'Il Signore degli Anelli', query: 'lord of the rings' },

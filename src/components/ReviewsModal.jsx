@@ -1,9 +1,10 @@
 import { Modal } from 'react-bootstrap'
+import MovieDetails from './MovieDetails'
 import CommentArea from './CommentArea'
 
-// Finestra delle recensioni: aperta quando c'è un film scelto
+// Finestra del film: informazioni e recensioni, aperta quando c'è un film scelto
 const ReviewsModal = ({ movie, onHide }) => (
-  <Modal show={Boolean(movie)} onHide={onHide} centered scrollable>
+  <Modal show={Boolean(movie)} onHide={onHide} size="lg" centered scrollable>
     {movie && (
       <>
         <Modal.Header closeButton>
@@ -12,7 +13,9 @@ const ReviewsModal = ({ movie, onHide }) => (
           </Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          {/* cambiando film, le recensioni ripartono da zero */}
+          {/* cambiando film, informazioni e recensioni ripartono da zero */}
+          <MovieDetails key={`info-${movie.imdbID}`} movie={movie} />
+          <hr />
           <CommentArea key={movie.imdbID} elementId={movie.imdbID} />
         </Modal.Body>
       </>
