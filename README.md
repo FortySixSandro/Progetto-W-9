@@ -8,7 +8,7 @@ Progetto settimanale del Master Full Stack AI Developer di Epicode (settimana 9)
 - In home mostra una galleria per saga (Il Signore degli Anelli, Harry Potter, Star Wars), e ogni galleria carica i suoi film da sola.
 - La barra di ricerca cerca per titolo tra film e serie TV in tempo reale, mentre si scrive; cancellando il testo si torna alle gallerie.
 - Cliccando una locandina si apre una finestra con le recensioni del film:
-  - in alto la media dei voti, il numero di recensioni e una barra per ogni voto da 5 a 1 stella;
+  - in alto la media dei voti, il numero di recensioni e una barra per ogni voto da 1 a 5 stelle;
   - sotto l'elenco delle recensioni;
   - in fondo, il form per scriverne una con il voto scelto cliccando sulle stelle;
   - il cestino elimina le proprie recensioni.
